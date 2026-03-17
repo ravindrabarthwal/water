@@ -2,7 +2,25 @@
   "name": "water",
   "type": "module",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter './apps/*' dev",
+    "dev:web": "bun run --cwd apps/web dev",
+    "dev:api": "bun run --cwd apps/api dev",
+    "build": "bun run --filter './apps/*' build",
+    "test": "bun test --recursive",
+    "lint": "bunx @biomejs/biome check .",
+    "format": "bunx @biomejs/biome check --write .",
+    "typecheck": "bun run --filter '*' typecheck",
+    "validate": "bun run lint && bun run typecheck && bun run test && bun run build",
+    "check:boundaries": "bash scripts/check-boundaries.sh",
+    "db:generate": "bun run --cwd packages/db generate",
+    "db:migrate": "bun run --cwd packages/db migrate",
+    "db:studio": "bun run --cwd packages/db studio"
+  },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
     "typescript": "5.9.3"

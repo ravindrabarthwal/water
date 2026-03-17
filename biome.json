@@ -18,16 +18,23 @@
       "recommended": true
     }
   },
-  "organizeImports": {
-    "enabled": true
+  "javascript": {
+    "formatter": {
+      "enabled": true
+    }
   },
   "files": {
-    "ignore": [
-      "node_modules",
-      "dist",
-      "drizzle",
-      ".next",
-      ".sisyphus/evidence"
+    "ignoreUnknown": false,
+    "includes": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.css",
+      "**/*.md",
+      "package.json",
+      "tsconfig.json",
+      "biome.json"
     ]
   }
 }

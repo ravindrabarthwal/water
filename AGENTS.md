@@ -11,6 +11,26 @@ bun run dev
 bun run validate
 ```
 
+## Command Reference (Task 3)
+
+| Command | Purpose |
+|---------|---------|
+| `bun run dev` | Start all dev servers (web @ 5173, api @ 3000) |
+| `bun run dev:web` | Start frontend only |
+| `bun run dev:api` | Start backend only |
+| `bun run build` | Build all apps for production |
+| `bun run lint` | Check formatting and lint with Biome |
+| `bun run format` | Auto-fix formatting and lint issues |
+| `bun run typecheck` | TypeScript type check all workspaces |
+| `bun run test` | Run all tests |
+| `bun run validate` | Full pipeline: lint → typecheck → test → build |
+| `bun run check:boundaries` | Verify import boundaries (placeholder, Task 9) |
+| `bun run db:generate` | Generate database migration with Drizzle |
+| `bun run db:migrate` | Apply pending database migrations |
+| `bun run db:studio` | Launch Drizzle Studio browser UI |
+
+See [`docs/runbooks/validate.md`](docs/runbooks/validate.md) for detailed failure handling and what to do when each command fails.
+
 ## Start here
 
 | Need | Read |
@@ -57,6 +77,8 @@ bun run validate
 
 ## Current reality
 
-- Root scripts like `dev` and `validate` are planned by Task 3 and are not wired in `package.json` yet.
+- Root command contracts are now wired by Task 3 (scripts in package.json).
 - The repo currently contains root config, empty `apps/`, and reserved `packages/db` plus `packages/shared` directories.
+- Tasks 4-8 scaffold the actual packages and apps that the command surface expects.
 - Use the runbooks as operating guidance, but verify against the current tree before changing code.
+
