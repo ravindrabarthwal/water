@@ -73,3 +73,17 @@
 - The `validate` pipeline is the agent's main feedback loop — it must work reliably once apps are scaffolded.
 - The runbooks are the agent's manual — they guide debugging and prevent confusion during early development when packages are incomplete.
 
+
+## Task 4: Docker Compose + Database Package
+
+**Key Findings:**
+
+1. **Drizzle config can safely reuse the runtime config module**: `packages/db/drizzle.config.ts` imports `src/config.ts`, so migration generation and migrate commands both honor the same Zod-validated `DATABASE_URL` contract as runtime code. This keeps DB access consistent across code paths.
+
+2. **`pg` + Drizzle works cleanly with Bun when Docker Postgres is healthy**: Using `Pool` from `pg`, `drizzle` from `drizzle-orm/node-postgres`, and the generated migration made it straightforward to verify a real insert/query flow against the `health_check` table from Bun tests.
+
+3. **The smoke-test table is a good integration anchor**: A tiny `health_check` table with `id` and `checked_at` was enough to prove all layers of the DB package work together: env loading, schema export, migration generation, migration application, insert, and select.
+
+4. **Generated Bun workspace advice can conflict with repo invariants**: `bun init -y` created `CLAUDE.md` and `.cursor` rules inside `packages/db` that explicitly recommended `Bun.sql`. Those generated files had to be removed so the workspace remained aligned with the project decision log and Task 4 requirements.
+
+5. **Root build is still expected to fail before app scaffolding**: `bun run build` at the repo root still exits non-zero because the root script targets `./apps/*` and those workspaces do not exist yet. This matches the current documented repo state, so DB verification should focus on package-level checks for now.

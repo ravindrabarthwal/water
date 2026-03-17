@@ -9,3 +9,9 @@
    - **Root cause**: Task 1 template did not account for Biome version incompatibility between versions that might be listed vs. installed
    - **Recommendation for future**: Update Task 1 documentation to specify the exact known-good biome.json format for v1.9.4
 
+
+3. **Task 4 migration generation initially failed because runtime dependencies added only in package.json were not yet installed**:
+   - `drizzle.config.ts` imports `src/config.ts`, and that config module imports `zod`
+   - Rewriting `packages/db/package.json` to include `zod` was not enough by itself because the dependency had not yet been installed into `packages/db/node_modules`
+   - **Status**: RESOLVED by running `bun add zod --cwd packages/db` before re-running `bun run generate`
+   - **Recommendation for future**: After any manual package.json dependency edits during scaffolding, install the actual dependency before invoking tools that execute workspace code (like Drizzle config files)
