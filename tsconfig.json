@@ -13,9 +13,9 @@
     "declarationMap": true,
     "sourceMap": true,
     "verbatimModuleSyntax": false,
-    "noEmit": true,
     "lib": ["ES2022"]
   },
+  "exclude": [".entire/**", ".opencode/**"],
   "references": [
     { "path": "./apps/web" },
     { "path": "./apps/api" },

@@ -71,6 +71,7 @@ See [`docs/runbooks/validate.md`](docs/runbooks/validate.md) for detailed failur
 
 ## Do not
 
+- **Do not** manually fix formatting or lint issues in code. Run `bun run format` and let Biome handle it.
 - **Do not** change root config files without updating the matching docs.
 - **Do not** add dependencies before checking [`docs/golden-principles.md`](docs/golden-principles.md) and [`docs/decisions/log.md`](docs/decisions/log.md).
 - **Do not** assume planned workspaces already exist, check the tree first.

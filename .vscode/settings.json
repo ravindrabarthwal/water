@@ -1,0 +1,15 @@
+{
+  "files.exclude": {
+    "**/.entire": true,
+    "**/.opencode": true
+  },
+  "files.watcherExclude": {
+    "**/.entire/**": true,
+    "**/.opencode/**": true
+  },
+  "search.exclude": {
+    "**/.entire/**": true,
+    "**/.opencode/**": true
+  },
+  "typescript.tsdk": "./node_modules/typescript/lib"
+}
