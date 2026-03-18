@@ -25,7 +25,14 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "ignore": ["**/.react-router/**", "**/build/**", "**/dist/**", "**/node_modules/**"],
+    "ignore": [
+      "**/.react-router/**",
+      "**/build/**",
+      "**/dist/**",
+      "**/node_modules/**",
+      ".opencode/**",
+      ".entire/**"
+    ],
     "include": [
       "**/*.ts",
       "**/*.tsx",
