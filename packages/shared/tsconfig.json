@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "verbatimModuleSyntax": false,
+    "types": ["bun"]
+  },
+  "include": ["src", "src/**/*.test.ts"],
+  "exclude": ["node_modules", "dist"]
+}

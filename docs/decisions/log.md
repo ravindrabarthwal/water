@@ -30,7 +30,7 @@ Chosen to keep frontend and backend as separate deployable surfaces. That makes 
 
 ### Bun workspaces over Turborepo
 
-Chosen because the repo only needs workspace orchestration, not another task runner layer. Bun workspaces are enough for this project, and the shadcn `--monorepo` path would force Turborepo plus `packages/ui`, which this plan rejects.
+Chosen because the repo only needs workspace orchestration, not another task runner layer. Bun workspaces are enough for this project, and the shadcn `--monorepo` path would force Turborepo plus an extra shared UI package that this plan rejects.
 
 ### shadcn CLI for frontend scaffolding
 
@@ -44,9 +44,9 @@ Chosen because `bun create hono@latest` produces the minimal backend baseline qu
 
 Chosen because official generators create less drift than custom boilerplate. Generate first, then adapt the result to the harness conventions.
 
-### No `packages/ui`
+### No shared UI package yet
 
-Chosen on YAGNI grounds. shadcn components should live in `apps/web/components/ui/` until a second consumer creates a real need to extract them.
+Chosen on YAGNI grounds. shadcn components should live in `apps/web/app/components/ui/` until a second consumer creates a real need to extract them.
 
 ### Tailwind CSS v4 via shadcn
 
@@ -55,3 +55,7 @@ Chosen because the shadcn CLI configures Tailwind CSS v4 with CSS-first setup, `
 ### `verbatimModuleSyntax` stays false
 
 Chosen because this repo mixes server and client concerns across planned workspaces, and `verbatimModuleSyntax: true` creates avoidable friction at those boundaries. Keep it explicitly `false` in shared TypeScript config unless the architecture changes enough to justify revisiting it.
+
+### 2026-03-18, Pino over the custom logger
+
+Chosen to align with the repo's boring tech and structured logging principles. The API layer now uses Pino behind a thin adapter, keeping existing call sites stable while giving pretty output in development and structured JSON in non-development. OpenLogs is only a possible later layer for agent-facing log access and debugging, not a replacement for the application logger.

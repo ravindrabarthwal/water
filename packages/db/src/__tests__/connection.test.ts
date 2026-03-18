@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { count, sql } from "drizzle-orm";
+import { migrate } from "drizzle-orm/node-postgres/migrator";
 
 import { db, pool } from "../connection";
 import { healthCheckTable } from "../schema";
@@ -24,9 +24,7 @@ describe("database connection", () => {
     );
     const currentDatabase = currentDatabaseResult.rows[0]?.currentDatabase;
 
-    const [{ value: tableCount }] = await db
-      .select({ value: count() })
-      .from(healthCheckTable);
+    const [{ value: tableCount }] = await db.select({ value: count() }).from(healthCheckTable);
 
     expect(currentDatabase).toBe("water");
     expect(Number(tableCount)).toBeGreaterThan(0);

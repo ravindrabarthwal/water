@@ -2,10 +2,7 @@
   "name": "water",
   "type": "module",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev": "bun run --filter './apps/*' dev",
     "dev:web": "bun run --cwd apps/web dev",

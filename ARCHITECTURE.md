@@ -2,7 +2,7 @@
 
 ## Bird's eye view
 
-Water is a harness-first monorepo. The first deliverable is not product code, it is a repo that agents can read, operate, and extend without hidden context. Today the repository contains the root Bun workspace skeleton, shared tooling config, and reserved workspace directories. Later tasks will scaffold the web app, API, database package, and shared contract package inside that structure.
+Water is a harness-first monorepo. The first deliverable is not product code, it is a repo that agents can read, operate, and extend without hidden context. The workspace now includes a scaffolded React frontend, a scaffolded Hono API, an active database package, and a shared contract package. The repo is still pre-product, but the harness and workspace structure are real and runnable.
 
 ## Codemap
 
@@ -12,11 +12,11 @@ Water is a harness-first monorepo. The first deliverable is not product code, it
 | `tsconfig.json` | Shared TypeScript baseline | `verbatimModuleSyntax` is explicitly `false` |
 | `biome.json` | Formatting and lint baseline | Repo-wide formatter and linter config |
 | `.env.example` | Shared local env template | Declares `DATABASE_URL`, `PORT`, `VITE_API_URL` |
-| `apps/` | App workspace container | Empty today, later holds `web` and `api` |
-| `apps/web` | React SPA | Planned workspace, not scaffolded yet |
-| `apps/api` | Hono API | Planned workspace, not scaffolded yet |
-| `packages/db` | Database access package | Reserved for Drizzle, config, and migrations |
-| `packages/shared` | Shared contracts package | Reserved for shared Zod schemas and types |
+| `apps/` | App workspace container | Holds the frontend and API workspaces |
+| `apps/web` | React SPA | React Router app with shadcn/ui scaffold, health route, and typed API client |
+| `apps/api` | Hono API | Bun-native Hono runtime with config, middleware, and health route |
+| `packages/db` | Database access package | Drizzle schema, typed config, migrations, and connection utilities |
+| `packages/shared` | Shared contracts package | Shared Zod schemas and inferred types for API contracts |
 | `docs/` | In-repo knowledge base | Operational guidance for agents and humans |
 | `.sisyphus/plans/` | Execution plans | Read-only plan inputs during task work |
 | `.sisyphus/notepads/` | Local task learnings | Append-only notes captured during execution |
@@ -71,4 +71,4 @@ These boundaries are mandatory even before mechanical enforcement lands.
 
 ## Current implementation status
 
-The repo does not yet contain concrete `types/`, `config/`, `repo/`, `service/`, `runtime/`, or `ui/` directories inside workspaces. This document defines the contract those future tasks must follow. Treat it as the architectural boundary for upcoming scaffolding, not as proof that all layers already exist.
+The workspaces now contain real code, but they are still harness-first rather than product-complete. `packages/db` and `packages/shared` are the strongest packages today. `apps/web` and `apps/api` are intentionally thinner, with enough runtime structure to validate the stack but not enough domain depth to count as full product architecture. Use the layer contract above as the target shape for future feature work, and use `docs/quality/scorecard.md` for the current maturity snapshot.

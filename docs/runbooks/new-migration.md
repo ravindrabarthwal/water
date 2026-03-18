@@ -2,15 +2,15 @@
 
 ## Goal
 
-Add a database schema change through the future `packages/db` workflow without drifting from the documented architecture.
+Add a database schema change through the live `packages/db` workflow without drifting from the documented architecture.
 
 ## Current repo state
 
-`packages/db` exists only as a reserved directory today. Drizzle config, schema files, migration scripts, and `docker-compose.yml` arrive in later tasks.
+`packages/db` is an active workspace with Drizzle config, schema files, migration files, and root commands for generating and applying migrations.
 
-## Planned migration flow
+## Migration flow
 
-Once `packages/db` is scaffolded, use this sequence:
+Use this sequence:
 
 1. Update schema files in `packages/db/src/schema/`.
 2. Generate a migration with the package script or Drizzle CLI.
@@ -25,6 +25,8 @@ Once `packages/db` is scaffolded, use this sequence:
 - Use `pg` with Drizzle, not Bun SQL.
 - Keep business logic out of migration files.
 
-## When the tooling lands
+## Available commands
 
-Task 3 and Task 4 are expected to provide commands such as `bun run db:generate` and `bun run db:migrate`. Until then, treat this document as the contract for how migrations should work, not as proof that the commands already exist.
+- `bun run db:generate` generates a new migration from the `packages/db` schema.
+- `bun run db:migrate` applies pending migrations against the configured database.
+- `bun run db:studio` opens Drizzle Studio for the local database.

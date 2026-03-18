@@ -1,6 +1,6 @@
 # Quality Scorecard
 
-Use this scorecard to track maturity by domain and layer.
+Use this scorecard to grade the current repo honestly. These marks reflect the repository as it exists today, not the original bootstrap target.
 
 ## Legend
 
@@ -9,20 +9,34 @@ Use this scorecard to track maturity by domain and layer.
 - ❌ missing
 - ➖ not applicable
 
-## Initial state
+## Workspace summary
 
-This repository is still in bootstrap mode. The app and package workspaces are not scaffolded yet, so most cells are not applicable today. As scaffolded code appears in later tasks, replace `➖` with `⚠️` first, then upgrade cells only when the layer is truly operational and validated.
+| Workspace | Overall | Why |
+|---|---|---|
+| `apps/web` | ⚠️ | Real SPA scaffold with health flow, tests, and builds, but still harness-first and thin on domain structure |
+| `apps/api` | ⚠️ | Real Hono runtime with config, middleware, and DB-backed health route, but no deeper service or repo layering yet |
+| `packages/db` | ✅ | Typed config, connection, schema, migration, and tests are in place and aligned with current scope |
+| `packages/shared` | ✅ | Focused shared contract package with Zod schemas and tests, small but complete for current needs |
+
+## Layer matrix
 
 | Domain | types | config | repo | service | runtime | ui |
 |---|---|---|---|---|---|---|
-| web | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |
-| api | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |
-| db | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |
-| shared | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |
+| web | ⚠️ | ⚠️ | ➖ | ❌ | ⚠️ | ⚠️ |
+| api | ⚠️ | ⚠️ | ❌ | ❌ | ⚠️ | ➖ |
+| db | ✅ | ✅ | ✅ | ➖ | ➖ | ➖ |
+| shared | ✅ | ➖ | ➖ | ➖ | ➖ | ➖ |
+
+## Notes behind the grades
+
+- `apps/web` is intentionally scaffold-first. It has routing, UI, React Query wiring, and a shared-contract health client, but it still lacks a stronger local config module and any real service layer.
+- `apps/api` has a working runtime path with middleware and a DB-backed health endpoint. It does not yet have product-facing repo or service directories, so those cells stay `❌` instead of being rounded up.
+- `packages/db` is the strongest package today. It owns config, connection setup, schema exports, migrations, and a real connectivity test.
+- `packages/shared` is narrow by design. It only handles shared API contracts today, and that is enough to grade it `✅` for its current responsibility.
 
 ## How to update this file
 
-- Move a cell from `➖` to `⚠️` when the layer exists but is still bootstrap quality.
-- Move a cell from `⚠️` to `✅` only after tests, validation, and docs all match.
-- Use `❌` when a layer should exist for that domain but is broken or absent.
-- Add notes below the table when a grade changes for an important reason.
+- Move a cell from `⚠️` to `✅` only when tests, validation, and docs all match the stronger grade.
+- Use `❌` when a layer should exist for the current responsibility but does not.
+- Keep `➖` only for layers that are genuinely out of scope for that workspace.
+- Add or refresh the notes when a grade changes for a specific reason.

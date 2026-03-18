@@ -11,7 +11,7 @@ bun run dev
 bun run validate
 ```
 
-## Command Reference (Task 3)
+## Command Reference
 
 | Command | Purpose |
 |---------|---------|
@@ -24,7 +24,7 @@ bun run validate
 | `bun run typecheck` | TypeScript type check all workspaces |
 | `bun run test` | Run all tests |
 | `bun run validate` | Full pipeline: lint → typecheck → test → build |
-| `bun run check:boundaries` | Verify import boundaries (placeholder, Task 9) |
+| `bun run check:boundaries` | Verify import boundaries with the repo shell checker |
 | `bun run db:generate` | Generate database migration with Drizzle |
 | `bun run db:migrate` | Apply pending database migrations |
 | `bun run db:studio` | Launch Drizzle Studio browser UI |
@@ -50,10 +50,10 @@ See [`docs/runbooks/validate.md`](docs/runbooks/validate.md) for detailed failur
 
 | Path | Purpose | Current state |
 |---|---|---|
-| `apps/web` | React SPA | Planned, not scaffolded yet |
-| `apps/api` | Hono API | Planned, not scaffolded yet |
-| `packages/db` | Drizzle and Postgres access | Directory reserved |
-| `packages/shared` | Shared Zod contracts and types | Directory reserved |
+| `apps/web` | React SPA | Scaffolded app with React Router, shadcn/ui, health route, and shared-contract API client |
+| `apps/api` | Hono API | Scaffolded runtime with config, middleware, and DB-backed health endpoint |
+| `packages/db` | Drizzle and Postgres access | Active package with typed config, schema, migrations, and connection test |
+| `packages/shared` | Shared Zod contracts and types | Active package with shared API schemas and tests |
 
 ## Always true
 
@@ -77,8 +77,7 @@ See [`docs/runbooks/validate.md`](docs/runbooks/validate.md) for detailed failur
 
 ## Current reality
 
-- Root command contracts are now wired by Task 3 (scripts in package.json).
-- The repo currently contains root config, empty `apps/`, and reserved `packages/db` plus `packages/shared` directories.
-- Tasks 4-8 scaffold the actual packages and apps that the command surface expects.
+- The root command surface is wired and `bun run validate` is expected to pass on the current repo.
+- `apps/web`, `apps/api`, `packages/db`, and `packages/shared` all exist and participate in the workspace.
+- Boundary enforcement exists today through `scripts/check-boundaries.sh`, with known limits tracked in `docs/quality/tech-debt.md`.
 - Use the runbooks as operating guidance, but verify against the current tree before changing code.
-

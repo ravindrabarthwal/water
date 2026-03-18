@@ -17,6 +17,8 @@
     "lib": ["ES2022"]
   },
   "references": [
+    { "path": "./apps/web" },
+    { "path": "./apps/api" },
     { "path": "./packages/db" },
     { "path": "./packages/shared" }
   ]

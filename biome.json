@@ -25,7 +25,8 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": [
+    "ignore": ["**/.react-router/**", "**/build/**", "**/dist/**", "**/node_modules/**"],
+    "include": [
       "**/*.ts",
       "**/*.tsx",
       "**/*.js",
